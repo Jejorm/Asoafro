@@ -28,3 +28,60 @@ pnpm-debug.log*
 
 # design canvas working files
 .design-work/
+
+# --- Heavy files live in Google Drive, not in git (JOM Studio policy) ---
+*.pdf
+*.png
+*.jpg
+*.jpeg
+*.gif
+*.webp
+*.avif
+*.heic
+*.bmp
+*.tif
+*.tiff
+*.mp4
+*.mov
+*.webm
+*.mkv
+*.avi
+*.m4v
+*.mp3
+*.wav
+*.m4a
+*.aac
+*.flac
+*.ogg
+*.zip
+*.tar
+*.gz
+*.tgz
+*.7z
+*.rar
+*.doc
+*.docx
+*.xls
+*.xlsx
+*.ppt
+*.pptx
+*.psd
+*.ai
+*.fig
+*.sketch
+# exported contract/proposal HTML is a derived file
+contract/**/*.html
+contrato/**/*.html
+proposal/**/*.html
+propuesta/**/*.html
+# local agent tooling
+.claude/skills/
+.agents/
+.opencode/
+.pi/
+# images a website needs to work stay in git
+!**/public/**
+!**/static/**
+!**/src/assets/**
+!**/src/images/**
+!**/src/content/**

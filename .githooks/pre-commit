@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# JOM Studio guard: heavy and binary files live in Google Drive, never in git.
+# Override once (never for secrets): JOM_ALLOW_HEAVY=1 git commit ...
+LIMIT=512000
+ALLOW='(^|/)(public|static)/|(^|/)src/(assets|images|content)/'
+BIN='pdf|png|jpe?g|gif|webp|avif|heic|bmp|tiff?|mp4|mov|webm|mkv|avi|m4v|mp3|wav|m4a|aac|flac|ogg|zip|tar|gz|tgz|7z|rar|docx?|xlsx?|pptx?|psd|ai|fig|sketch'
+bad=0
+while IFS= read -r -d '' f; do
+  b=$(basename "$f" | tr 'A-Z' 'a-z')
+  case "$b" in
+    .env.example|.env.sample|.env.template) ;;
+    .env|.env.*|*.db|*.db-*|*.sqlite|*.sqlite3|*.p12|*.pfx|*.pem|*.key|*.age)
+      echo "BLOCKED (secret/data, never committed): $f"; bad=1; continue;;
+  esac
+  [ "$JOM_ALLOW_HEAVY" = 1 ] && continue
+  if echo "$f" | grep -Eq "$ALLOW"; then continue; fi
+  if echo "$b" | grep -Eq "\.($BIN)$"; then
+    echo "BLOCKED (binary belongs in Google Drive): $f"; bad=1; continue
+  fi
+  s=$(git cat-file -s ":$f" 2>/dev/null || echo 0)
+  if [ "$s" -gt "$LIMIT" ]; then echo "BLOCKED (>500 KB, belongs in Google Drive): $f"; bad=1; fi
+done < <(git diff --cached --name-only -z --diff-filter=AM)
+if [ "$bad" = 1 ]; then
+  echo "Upload it to Drive (JOM Studio/...) and keep only the .md reference. Override: JOM_ALLOW_HEAVY=1"
+  exit 1
+fi
