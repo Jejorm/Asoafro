@@ -8,6 +8,7 @@ Single-page marketing site for **AsoAfro**, a cleaning and gardening company in 
 
 ## Commands
 
+- Full test suite: `pnpm build` (the site has no tests; a clean static build is the check)
 ```bash
 pnpm dev        # astro dev — http://localhost:4321
 pnpm build      # astro build — static output to dist/
